@@ -17,9 +17,9 @@ test_that("obvody senátu", {
   expect_s3_class(senat_obvody("high"), "sf")
   expect_s3_class(senat_obvody("low"), "sf")
 
-  expect_equal(nrow(senat_obvody()), 81)
-  expect_equal(nrow(senat_obvody("low")), 81)
-  expect_equal(nrow(senat_obvody("high")), 81)
+  expect_equal(nrow(senat_obvody()), 82)
+  expect_equal(nrow(senat_obvody("low")), 82)
+  expect_equal(nrow(senat_obvody("high")), 82)
 
   expect_equal(st_crs(senat_obvody("low"))$input, "EPSG:4326")
   expect_equal(st_crs(senat_obvody("high"))$input, "EPSG:4326")
@@ -31,9 +31,9 @@ test_that("obvody senátu", {
   expect_true(all(st_geometry_type(senat_obvody("low")) == "MULTIPOLYGON"))
 
   # sloupce se nerozbily...
-  expect_equal(colnames(senat_obvody()), c("OBVOD", "SIDLO", "NAZEV_VO", "geometry"))
-  expect_equal(colnames(senat_obvody("high")), c("OBVOD", "SIDLO", "NAZEV_VO", "geometry"))
-  expect_equal(colnames(senat_obvody("low")), c("OBVOD", "SIDLO", "NAZEV_VO", "geometry"))
+  expect_equal(colnames(senat_obvody()), c("obvod", "sidlo", "nazev_vo", "geometry"))
+  expect_equal(colnames(senat_obvody("high")), c("obvod", "sidlo", "nazev_vo", "geometry"))
+  expect_equal(colnames(senat_obvody("low")), c("obvod", "sidlo", "nazev_vo", "geometry"))
 
   expect_error(senat_obvody("bflm")) # neznámé rozlišení - očekávám high(default) / low
 

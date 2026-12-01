@@ -21,6 +21,6 @@ senat_low_res <- senat_high_res %>%
   rmapshaper::ms_simplify(keep = .005,
                           keep_shapes = T)
 
-saveRDS(senat_high_res, paste0("./data-backup/Senat-high-", rozhodne_datum, ".rds"))
-saveRDS(senat_low_res, paste0("./data-backup/Senat-low-", rozhodne_datum, ".rds"))
+saveRDS(senat_high_res, paste0("./data-backup/senat-high-", rozhodne_datum, ".rds"))
+saveRDS(senat_low_res, paste0("./data-backup/senat-low-", rozhodne_datum, ".rds"))
 

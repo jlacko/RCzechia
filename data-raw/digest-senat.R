@@ -17,7 +17,8 @@ senat_high_res <- st_read("./data-raw/senat_20260101.geojson", stringsAsFactors 
 
 senat_low_res <- senat_high_res %>%
   rmapshaper::ms_simplify(keep = 1/6,
-                          keep_shapes = T)
+                          keep_shapes = T) %>%
+  st_cast("MULTIPOLYGON")
 
 saveRDS(senat_high_res, paste0("./data-backup/senat-high-", rozhodne_datum, ".rds"))
 saveRDS(senat_low_res, paste0("./data-backup/senat-low-", rozhodne_datum, ".rds"))

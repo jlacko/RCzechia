@@ -7,18 +7,16 @@
 library(sf)
 library(dplyr)
 
-rozhodne_datum <- "2021-02"
+rozhodne_datum <- "2026-01"
 
-senat_high_res <- st_read("./data-raw/senat.gpkg", stringsAsFactors = F) %>%
-  st_set_crs("EPSG:4326") %>%
+senat_high_res <- st_read("./data-raw/senat_20260101.geojson", stringsAsFactors = F) %>%
+  st_transform("EPSG:4326") %>%
   st_make_valid() %>%
-  st_cast()
-
-colnames(senat_high_res) <- c("OBVOD", "SIDLO", "NAZEV_VO", "geometry")
-st_geometry(senat_high_res) <- "geometry"
+  st_cast() %>%
+  select(obvod, sidlo, nazev_vo)
 
 senat_low_res <- senat_high_res %>%
-  rmapshaper::ms_simplify(keep = .005,
+  rmapshaper::ms_simplify(keep = 1/6,
                           keep_shapes = T)
 
 saveRDS(senat_high_res, paste0("./data-backup/Senat-high-", rozhodne_datum, ".rds"))

@@ -1,8 +1,8 @@
 Package: RCzechia
 Type: Package
 Title: Spatial Objects of the Czech Republic
-Version: 1.12.10
-Date: 2026-06-04
+Version: 1.12.11
+Date: 2026-12-XX
 Authors@R: c(
     person(given = "Jindra", family = "Lacko", email = "jindra.lacko@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-0375-5156")),
@@ -45,4 +45,4 @@ NeedsCompilation: no
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
 Config/testthat/parallel: true
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

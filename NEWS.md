@@ -1,3 +1,7 @@
+# version 1.12.11
+ 
+ - updated Senate districts from 2021 to 2026 version
+
 ## version 1.12.10
 
  - replaced the old style {magrittr} %>% pipe with the new style |> pipe, following release version 1.1-1 of {sf} 
